@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Bookmark,
@@ -27,12 +27,14 @@ export const ReviewSubmitScreen: React.FC = () => {
   const [validationError, setValidationError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [draftSavedNotice, setDraftSavedNotice] = useState(false);
+  const submittedRef = useRef(false);
 
   // Inline editing toggles for Section 2 (Category & Title) and Section 3 (Description)
   const [editingTitleCat, setEditingTitleCat] = useState(false);
   const [editingDesc, setEditingDesc] = useState(false);
 
   useEffect(() => {
+    if (submittedRef.current) return;
     if (!draft.imageUrl || !draft.aiAnalysis || !draft.location) {
       navigate('/report/capture', { replace: true });
     }
@@ -60,10 +62,13 @@ export const ReviewSubmitScreen: React.FC = () => {
     setSubmitting(true);
 
     window.setTimeout(() => {
+      submittedRef.current = true;
       const created = submitDraftReport();
       setSubmitting(false);
       if (created) {
         navigate(`/report/success/${created.id}`, { replace: true });
+      } else {
+        submittedRef.current = false;
       }
     }, 450);
   };

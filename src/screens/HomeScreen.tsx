@@ -128,10 +128,10 @@ export const HomeScreen: React.FC = () => {
           type="button"
           onClick={() => navigate('/profile')}
           aria-label="Open profile"
-          className="relative w-10 h-10 rounded-full bg-[#142A3B] text-white text-xs font-bold flex items-center justify-center shrink-0 ring-2 ring-[#E9F3EE] overflow-hidden cursor-pointer"
+          className="relative w-10 h-10 rounded-full bg-[#142A3B] text-white text-xs font-bold flex items-center justify-center shrink-0 ring-2 ring-[#E9F3EE] cursor-pointer"
         >
           <span>{initials}</span>
-          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#176B45] border-2 border-white" />
+          <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#176B45] border-2 border-white" />
         </button>
 
         {/* Greeting + Selected Locality */}

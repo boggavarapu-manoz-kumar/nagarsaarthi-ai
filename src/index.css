@@ -86,6 +86,11 @@ body,
   background: rgba(255, 255, 255, 0.82) !important;
 }
 
+/* Keep Explore City map zoom controls cleanly below floating search & filter bar */
+.explore-map-canvas .leaflet-top {
+  top: 104px;
+}
+
 /* Restrained entrance animation */
 @keyframes fadeSlideUp {
   from {

@@ -94,7 +94,7 @@ export const ExploreCityScreen: React.FC = () => {
     >
       <div className="relative w-full h-full min-h-[600px] flex flex-col">
         {/* FULL-SCREEN INTERACTIVE MAP */}
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 explore-map-canvas">
           <InteractiveMap
             mode="explore"
             center={mapCenter}
